@@ -539,20 +539,21 @@
   .header-actions{ display:flex; align-items:center; gap:10px; }
 
   /* --- Quadro de avisos (canto da estante) --- */
-  .announcements-board{
-    position:fixed;
-    right:26px;
-    bottom:26px;
-    width:260px;
-    max-height:320px;
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:var(--radius);
-    box-shadow: 0 8px 24px rgba(0,0,0,.16);
-    z-index:40;
-    display:flex;
-    flex-direction:column;
-  }
+ .announcements-board{
+  position:fixed;
+  left:26px;
+  top:50%;
+  transform:translateY(-50%);
+  width:260px;
+  max-height:320px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+  z-index:40;
+  display:flex;
+  flex-direction:column;
+}
   .announcements-head{
     display:flex;
     align-items:center;
@@ -845,63 +846,68 @@
   const LANG_KEY = 'encadernado_law_of_hunting__lang';
   const I18N = {
     pt: {
-      shelf_eyebrow: 'Sua estante', shelf_title: 'Livros', book_singular: 'livro', book_plural: 'livros',
-      new_book_label: 'Novo livro', toc_eyebrow: 'Sumário', chapters_title: 'Capítulos',
-      chapter_singular: 'capítulo', chapter_plural: 'capítulos',
-      export_backup: '⇩ Exportar backup', import_backup: '⇪ Importar backup', new_chapter_label: 'Novo capítulo',
-      back_to_shelf: 'Estante', edit: 'Editar', delete: 'Excluir', close: 'Fechar',
-      save_chapter: 'Salvar capítulo', save_book: 'Salvar livro', cancel: 'Cancelar',
-      chapter_title_label: 'Título do capítulo', category_label: 'Categoria (opcional)', text_label: 'Texto',
-      book_title_label: 'Título do livro', book_desc_label: 'Descrição (opcional)', cover_label: 'Capa (opcional)',
-      no_chapter_open_title: 'Nenhum capítulo aberto',
-      no_chapter_open_desc: 'Selecione um capítulo ao lado para ler', no_chapter_open_desc_admin: ' ou editar',
-      no_chapters_title: 'Ainda não há capítulos',
-      no_chapters_desc_admin: 'Comece o primeiro capítulo do seu livro.',
-      no_chapters_desc_reader: 'O autor ainda não publicou nenhum capítulo.',
-      no_books_title: 'Nenhum livro disponível', no_books_desc: 'O autor ainda não publicou nenhum livro.',
-      login: 'Entrar', logout: 'Sair', signup: 'Cadastrar', email: 'E-mail', password: 'Senha',
-      login_title: 'Entrar', login_sub: 'Acesse para editar livros e capítulos.',
-      signup_title: 'Criar conta', signup_sub: 'Sua conta será enviada para aprovação do autor.',
-      no_account: 'Ainda não tem conta?', have_account: 'Já tem conta?',
-      signup_link: 'Cadastre-se', login_link: 'Entrar',
-      admin_label: 'autor(a)', no_permission: 'sem permissão de administrador',
-      announcements_title: 'Avisos', announcement_placeholder: 'Escreva um aviso para os leitores...',
-      post: 'Publicar', no_announcements: 'Nenhum aviso no momento.', updated_on: 'Atualizado em',
-      new_chapter_title: 'Novo capítulo', editing_chapter_title: 'Editando capítulo',
-      new_book_title: 'Novo livro', editing_book_title: 'Editando livro',
-      no_chapters_yet: 'Este capítulo ainda não tem texto.', no_chapters_yet_admin: ' Clique em Editar para escrever.',
-      confirm_delete_chapter: 'Excluir o capítulo', confirm_delete_book: 'Excluir o livro',
-      confirm_delete_suffix: '? Essa ação não pode ser desfeita.', confirm_delete_book_suffix: ' e TODOS os seus capítulos? Essa ação não pode ser desfeita.',
-    },
-    en: {
-      shelf_eyebrow: 'Your shelf', shelf_title: 'Books', book_singular: 'book', book_plural: 'books',
-      new_book_label: 'New book', toc_eyebrow: 'Contents', chapters_title: 'Chapters',
-      chapter_singular: 'chapter', chapter_plural: 'chapters',
-      export_backup: '⇩ Export backup', import_backup: '⇪ Import backup', new_chapter_label: 'New chapter',
-      back_to_shelf: 'Shelf', edit: 'Edit', delete: 'Delete', close: 'Close',
-      save_chapter: 'Save chapter', save_book: 'Save book', cancel: 'Cancel',
-      chapter_title_label: 'Chapter title', category_label: 'Category (optional)', text_label: 'Text',
-      book_title_label: 'Book title', book_desc_label: 'Description (optional)', cover_label: 'Cover (optional)',
-      no_chapter_open_title: 'No chapter open',
-      no_chapter_open_desc: 'Select a chapter on the side to read', no_chapter_open_desc_admin: ' or edit',
-      no_chapters_title: 'No chapters yet',
-      no_chapters_desc_admin: 'Start the first chapter of your book.',
-      no_chapters_desc_reader: 'The author hasn\'t published any chapters yet.',
-      no_books_title: 'No books available', no_books_desc: 'The author hasn\'t published any books yet.',
-      login: 'Log in', logout: 'Log out', signup: 'Sign up', email: 'Email', password: 'Password',
-      login_title: 'Log in', login_sub: 'Log in to edit books and chapters.',
-      signup_title: 'Create account', signup_sub: 'Your account will be sent for the author\'s approval.',
-      no_account: "Don't have an account?", have_account: 'Already have an account?',
-      signup_link: 'Sign up', login_link: 'Log in',
-      admin_label: 'author', no_permission: 'no admin permission',
-      announcements_title: 'Announcements', announcement_placeholder: 'Write a note for readers...',
-      post: 'Post', no_announcements: 'No announcements right now.', updated_on: 'Updated on',
-      new_chapter_title: 'New chapter', editing_chapter_title: 'Editing chapter',
-      new_book_title: 'New book', editing_book_title: 'Editing book',
-      no_chapters_yet: "This chapter doesn't have text yet.", no_chapters_yet_admin: ' Click Edit to write it.',
-      confirm_delete_chapter: 'Delete chapter', confirm_delete_book: 'Delete book',
-      confirm_delete_suffix: '? This cannot be undone.', confirm_delete_book_suffix: ' and ALL its chapters? This cannot be undone.',
-    }
+  shelf_eyebrow: 'Sua estante', shelf_title: 'Livros', book_singular: 'livro', book_plural: 'livros',
+  new_book_label: 'Novo livro', toc_eyebrow: 'Sumário', chapters_title: 'Capítulos',
+  chapter_singular: 'capítulo', chapter_plural: 'capítulos',
+  export_backup: '⇩ Exportar backup', import_backup: '⇪ Importar backup', new_chapter_label: 'Novo capítulo',
+  back_to_shelf: 'Estante', edit: 'Editar', delete: 'Excluir', close: 'Fechar',
+  save_chapter: 'Salvar capítulo', save_book: 'Salvar livro', cancel: 'Cancelar',
+  chapter_title_label: 'Título do capítulo', category_label: 'Categoria (opcional)', text_label: 'Texto',
+  book_title_label: 'Título do livro', book_desc_label: 'Descrição (opcional)', cover_label: 'Capa (opcional)',
+  no_chapter_open_title: 'Nenhum capítulo aberto',
+  no_chapter_open_desc: 'Selecione um capítulo ao lado para ler', no_chapter_open_desc_admin: ' ou editar',
+  no_chapters_title: 'Ainda não há capítulos',
+  no_chapters_desc_admin: 'Comece o primeiro capítulo do seu livro.',
+  no_chapters_desc_reader: 'O autor ainda não publicou nenhum capítulo.',
+  no_books_title: 'Nenhum livro disponível', no_books_desc: 'O autor ainda não publicou nenhum livro.',
+  login: 'Entrar', logout: 'Sair', signup: 'Cadastrar', email: 'E-mail', password: 'Senha',
+  login_title: 'Entrar', login_sub: 'Acesse para editar livros e capítulos.',
+  signup_title: 'Criar conta', signup_sub: 'Sua conta será enviada para aprovação do autor.',
+  no_account: 'Ainda não tem conta?', have_account: 'Já tem conta?',
+  signup_link: 'Cadastre-se', login_link: 'Entrar',
+  admin_label: 'autor(a)', no_permission: 'sem permissão de administrador',
+  announcements_title: 'Avisos', announcement_placeholder: 'Escreva um aviso para os leitores...',
+  post: 'Publicar', no_announcements: 'Nenhum aviso no momento.',
+  posted_on: 'Publicado em',
+  brand_sub: 'Tradução de novels por máquina',
+  new_chapter_title: 'Novo capítulo', editing_chapter_title: 'Editando capítulo',
+  new_book_title: 'Novo livro', editing_book_title: 'Editando livro',
+  no_chapters_yet: 'Este capítulo ainda não tem texto.', no_chapters_yet_admin: ' Clique em Editar para escrever.',
+  confirm_delete_chapter: 'Excluir o capítulo', confirm_delete_book: 'Excluir o livro',
+  confirm_delete_suffix: '? Essa ação não pode ser desfeita.', confirm_delete_book_suffix: ' e TODOS os seus capítulos? Essa ação não pode ser desfeita.',
+},
+
+en: {
+  shelf_eyebrow: 'Your shelf', shelf_title: 'Books', book_singular: 'book', book_plural: 'books',
+  new_book_label: 'New book', toc_eyebrow: 'Contents', chapters_title: 'Chapters',
+  chapter_singular: 'chapter', chapter_plural: 'chapters',
+  export_backup: '⇩ Export backup', import_backup: '⇪ Import backup', new_chapter_label: 'New chapter',
+  back_to_shelf: 'Shelf', edit: 'Edit', delete: 'Delete', close: 'Close',
+  save_chapter: 'Save chapter', save_book: 'Save book', cancel: 'Cancel',
+  chapter_title_label: 'Chapter title', category_label: 'Category (optional)', text_label: 'Text',
+  book_title_label: 'Book title', book_desc_label: 'Description (optional)', cover_label: 'Cover (optional)',
+  no_chapter_open_title: 'No chapter open',
+  no_chapter_open_desc: 'Select a chapter on the side to read', no_chapter_open_desc_admin: ' or edit',
+  no_chapters_title: 'No chapters yet',
+  no_chapters_desc_admin: 'Start the first chapter of your book.',
+  no_chapters_desc_reader: 'The author hasn\'t published any chapters yet.',
+  no_books_title: 'No books available', no_books_desc: 'The author hasn\'t published any books yet.',
+  login: 'Log in', logout: 'Log out', signup: 'Sign up', email: 'Email', password: 'Password',
+  login_title: 'Log in', login_sub: 'Log in to edit books and chapters.',
+  signup_title: 'Create account', signup_sub: 'Your account will be sent for the author\'s approval.',
+  no_account: "Don't have an account?", have_account: 'Already have an account?',
+  signup_link: 'Sign up', login_link: 'Log in',
+  admin_label: 'author', no_permission: 'no admin permission',
+  announcements_title: 'Announcements', announcement_placeholder: 'Write a note for readers...',
+  post: 'Post', no_announcements: 'No announcements right now.',
+  posted_on: 'First posted on',
+  brand_sub: 'Novels Machine Translation',
+  new_chapter_title: 'New chapter', editing_chapter_title: 'Editing chapter',
+  new_book_title: 'New book', editing_book_title: 'Editing book',
+  no_chapters_yet: "This chapter doesn't have text yet.", no_chapters_yet_admin: ' Click Edit to write it.',
+  confirm_delete_chapter: 'Delete chapter', confirm_delete_book: 'Delete book',
+  confirm_delete_suffix: '? This cannot be undone.', confirm_delete_book_suffix: ' and ALL its chapters? This cannot be undone.',
+}
   };
   let lang = 'pt';
   try{ const savedLang = localStorage.getItem(LANG_KEY); if(savedLang) lang = savedLang; }catch(e){}
@@ -1150,7 +1156,6 @@
   function openBook(book){
     currentBookId = book.id;
     openId = null; editingId = null;
-    brandSub.textContent = book.title;
     backToLibraryBtn.classList.remove('hidden');
     libraryView.classList.add('hidden');
     bookView.classList.remove('hidden');
@@ -2014,6 +2019,7 @@
     document.querySelectorAll('[data-i18n]').forEach(el=>{
       el.textContent = t(el.dataset.i18n);
     });
+    brandSub.textContent = t('brand_sub');
     langToggleBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
     setAuthMode(authMode);
     renderAuthCorner();
