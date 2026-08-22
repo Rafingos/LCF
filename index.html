@@ -1442,10 +1442,19 @@ en: {
   }
 
   function formatDate(iso){
-    if(!iso) return '';
-    const d = new Date(iso);
-    return d.toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric' });
-  }
+  if(!iso) return '';
+
+  const d = new Date(iso);
+
+  return d.toLocaleDateString(
+    lang === 'pt' ? 'pt-BR' : 'en-US',
+    {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }
+  );
+}
 
   function plainPreview(html){
     const tmp = document.createElement('div');
@@ -1525,7 +1534,7 @@ en: {
       <span class="chev">❯</span>
       <span class="title-block">
         <div class="title">${escapeHtml(ch.title || 'Sem título')}</div>
-        <div class="meta">Atualizado em ${formatDate(ch.updated_at)}</div>
+        <div class="meta">${t('posted_on')} ${formatDate(ch.created_at)}</div>
       </span>
     `;
     if(isAdmin){
@@ -1617,7 +1626,7 @@ en: {
     top.innerHTML = `
       <div>
         <h2 class="chapter-title display">${escapeHtml(ch.title || '')}</h2>
-        <div class="meta">${t('updated_on')} ${formatDate(ch.updated_at)}</div>
+        <div class="meta">${t('posted_on')} ${formatDate(ch.created_at)}</div>
       </div>
       <div class="chapter-actions">
         ${isAdmin ? `<button class="btn btn-ghost btn-sm" data-act="edit">${t('edit')}</button><button class="btn btn-danger btn-sm" data-act="delete">${t('delete')}</button>` : ''}
